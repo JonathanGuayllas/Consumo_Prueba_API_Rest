@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taller en Clase — Catálogo de Productos (MVC + API REST)</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/models/ProductoModel.js" defer></script>
+  <script src="js/views/ProductoView.js" defer></script>
+  <script src="js/controllers/ProductoController.js" defer></script>
+</head>
+
+<body>
+  <header class="encabezado">
+    <div class="contenedor">
+      <p class="etiqueta-curso">Ingeniería Web · Taller en Clase</p>
+      <h1>Catálogo de Productos — API REST DummyJSON</h1>
+      <p class="subtitulo">
+        Consumo de un servicio web externo mediante una API.
+      </p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="panel-controles" aria-label="Acciones de consulta">
+      <div class="acciones">
+        <button id="btn-consultar" class="boton boton--primario" type="button">
+          Consultar productos
+        </button>
+        <button id="btn-error" class="boton boton--secundario" type="button">
+          Probar error (ID inexistente)
+        </button>
+      </div>
+      <p class="nota-endpoint">
+        Endpoints: <code>GET /products?limit=5</code> y <code>GET /products/999999</code>
+      </p>
+    </section>
+
+    <div id="estado" class="estado" role="status" aria-live="polite" hidden></div>
+
+    <section class="seccion-resultados" aria-labelledby="titulo-resultados">
+      <div class="encabezado-seccion">
+        <h2 id="titulo-resultados">Productos obtenidos</h2>
+        <span id="contador-productos" class="contador" hidden></span>
+      </div>
+      <ul id="lista-productos" class="productos-grid" aria-label="Listado de productos"></ul>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>
+        Fuente de datos de prueba:
+        <a href="https://dummyjson.com/docs/products" target="_blank" rel="noopener noreferrer">DummyJSON Products
+          API</a>.
+      </p>
+    </div>
+  </footer>
+</body>
+
+</html>

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reporte de Pruebas HTTP — DummyJSON API</title>
+  <link rel="stylesheet" href="css/reporte-pruebas.css">
+</head>
+
+<body>
+  <header class="header">
+    <h1>Reporte de Pruebas HTTP</h1>
+    <p>Ingeniería Web (Actividades A, C y D)</p>
+  </header>
+  <main class="container">
+    <table class="resumen-tabla">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Actividad</th>
+          <th>Método</th>
+          <th>Endpoint</th>
+          <th>Estado HTTP</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Actividad A</td>
+          <td><strong>GET</strong></td>
+          <td><code>https://dummyjson.com/products?limit=5</code></td>
+          <td>200 OK</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Actividad A</td>
+          <td><strong>GET</strong></td>
+          <td><code>https://dummyjson.com/products/1</code></td>
+          <td>200 OK</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Actividad A</td>
+          <td><strong>GET</strong></td>
+          <td><code>https://dummyjson.com/products/search?q=phone</code></td>
+          <td>200 OK</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Actividad A</td>
+          <td><strong>GET</strong></td>
+          <td><code>https://dummyjson.com/products/999999</code></td>
+          <td>404 Not Found</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Actividad C</td>
+          <td><strong>POST</strong></td>
+          <td><code>https://dummyjson.com/products/add</code></td>
+          <td>201 Created</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>Actividad C</td>
+          <td><strong>GET</strong></td>
+          <td><code>https://dummyjson.com/products/195</code></td>
+          <td>404 Not Found</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>Actividad C</td>
+          <td><strong>DELETE</strong></td>
+          <td><code>https://dummyjson.com/products/1</code></td>
+          <td>200 OK</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td>Actividad C</td>
+          <td><strong>GET</strong></td>
+          <td><code>https://dummyjson.com/products/1</code></td>
+          <td>200 OK</td>
+        </tr>
+      </tbody>
+    </table>
+    <article class="prueba-card">
+      <header class="prueba-header">
+        <div class="prueba-meta">
+          <span class="actividad-tag">Actividad A</span>
+          <h3>Colección de productos (límite 5)</h3>
+        </div>
+        <div class="prueba-badges">
+          <span class="estado-badge estado-badge--ok">200 OK</span>
+          <span class="tiempo-badge">1038 ms</span>
+        </div>
+      </header>
+      <div class="url-barra">
+        <span class="metodo-badge metodo--get">GET</span>
+        <code class="url-texto">https://dummyjson.com/products?limit=5</code>
+      </div>
+
+      <div class="bloque">
+        <h4>Respuesta recibida</h4>
+        <pre>{
+  &quot;products&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;title&quot;: &quot;Essence Mascara Lash Princess&quot;,
+      &quot;category&quot;: &quot;beauty&quot;,
+      &quot;price&quot;: 9.99
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;title&quot;: &quot;Eyeshadow Palette with Mirror&quot;,
+      &quot;category&quot;: &quot;beauty&quot;,
+      &quot;price&quot;: 19.99
+    }
+  ],
+  &quot;total&quot;: 194,
+  &quot;skip&quot;: 0,
+  &quot;limit&quot;: 5,
+  &quot;_nota&quot;: &quot;Vista resumida: se muestran 2 de 5 productos devueltos (respuesta completa en resultados-pruebas.json).&quot;
+}</pre>
+      </div>
+    </article>
+    <article class="prueba-card">
+      <header class="prueba-header">
+        <div class="prueba-meta">
+          <span class="actividad-tag">Actividad A</span>
+          <h3>Detalle de un producto específico (ID 1)</h3>
+        </div>
+        <div class="prueba-badges">
+          <span class="estado-badge estado-badge--ok">200 OK</span>
+          <span class="tiempo-badge">23 ms</span>
+        </div>
+      </header>
+      <div class="url-barra">
+        <span class="metodo-badge metodo--get">GET</span>
+        <code class="url-texto">https://dummyjson.com/products/1</code>
+      </div>
+
+      <div class="bloque">
+        <h4>Respuesta recibida</h4>
+        <pre>{
+  &quot;id&quot;: 1,
+  &quot;title&quot;: &quot;Essence Mascara Lash Princess&quot;,
+  &quot;description&quot;: &quot;The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula.&quot;,
+  &quot;category&quot;: &quot;beauty&quot;,
+  &quot;price&quot;: 9.99,
+  &quot;discountPercentage&quot;: 10.48,
+  &quot;rating&quot;: 2.56,
+  &quot;stock&quot;: 99,
+  &quot;tags&quot;: [
+    &quot;beauty&quot;,
+    &quot;mascara&quot;
+  ],
+  &quot;brand&quot;: &quot;Essence&quot;,
+  &quot;sku&quot;: &quot;BEA-ESS-ESS-001&quot;,
+  &quot;weight&quot;: 4,
+  &quot;dimensions&quot;: {
+    &quot;width&quot;: 15.14,
+    &quot;height&quot;: 13.08,
+    &quot;depth&quot;: 22.99
+  },
+  &quot;warrantyInformation&quot;: &quot;1 week warranty&quot;,
+  &quot;shippingInformation&quot;: &quot;Ships in 3-5 business days&quot;,
+  &quot;availabilityStatus&quot;: &quot;In Stock&quot;,
+  &quot;reviews&quot;: [
+    {
+      &quot;rating&quot;: 3,
+      &quot;comment&quot;: &quot;Would not recommend!&quot;,
+      &quot;date&quot;: &quot;2025-04-30T09:41:02.053Z&quot;,
+      &quot;reviewerName&quot;: &quot;Eleanor Collins&quot;,
+      &quot;reviewerEmail&quot;: &quot;eleanor.collins@x.dummyjson.com&quot;
+    },
+    {
+      &quot;rating&quot;: 4,
+      &quot;comment&quot;: &quot;Very satisfied!&quot;,
+      &quot;date&quot;: &quot;2025-04-30T09:41:02.053Z&quot;,
+      &quot;reviewerName&quot;: &quot;Lucas Gordon&quot;,
+      &quot;reviewerEmail&quot;: &quot;lucas.gordon@x.dummyjson.com&quot;
+    },
+    {
+      &quot;rating&quot;: 5,
+      &quot;comment&quot;: &quot;Highly impressed!&quot;,
+      &quot;date&quot;: &quot;2025-04-30T09:41:02.053Z&quot;,
+      &quot;reviewerName&quot;: &quot;Eleanor Collins&quot;,
+      &quot;reviewerEmail&quot;: &quot;eleanor.collins@x.dummyjson.com&quot;
+    }
+  ],
+  &quot;returnPolicy&quot;: &quot;No return policy&quot;,
+  &quot;minimumOrderQuantity&quot;: 48,
+  &quot;meta&quot;: {
+    &quot;createdAt&quot;: &quot;2025-10-09T14:47:01.588Z&quot;,
+    &quot;updatedAt&quot;: &quot;2026-05-23T11:27:41.868Z&quot;,
+    &quot;barcode&quot;: &quot;5784719087687&quot;,
+    &quot;qrCode&quot;: &quot;https://cdn.dummyjson.com/public/qr-code.png&quot;
+  },
+  &quot;images&quot;: [
+    &quot;https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp&quot;
+  ],
+  &quot;thumbnail&quot;: &quot;https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp&quot;
+}</pre>
+      </div>
+    </article>
+    <article class="prueba-card">
+      <header class="prueba-header">
+        <div class="prueba-meta">
+          <span class="actividad-tag">Actividad A</span>
+          <h3>Búsqueda de productos (q=phone)</h3>
+        </div>
+        <div class="prueba-badges">
+          <span class="estado-badge estado-badge--ok">200 OK</span>
+          <span class="tiempo-badge">225 ms</span>
+        </div>
+      </header>
+      <div class="url-barra">
+        <span class="metodo-badge metodo--get">GET</span>
+        <code class="url-texto">https://dummyjson.com/products/search?q=phone</code>
+      </div>
+
+      <div class="bloque">
+        <h4>Respuesta recibida</h4>
+        <pre>{
+  &quot;products&quot;: [
+    {
+      &quot;id&quot;: 101,
+      &quot;title&quot;: &quot;Apple AirPods Max Silver&quot;,
+      &quot;category&quot;: &quot;mobile-accessories&quot;,
+      &quot;price&quot;: 549.99
+    },
+    {
+      &quot;id&quot;: 104,
+      &quot;title&quot;: &quot;Apple iPhone Charger&quot;,
+      &quot;category&quot;: &quot;mobile-accessories&quot;,
+      &quot;price&quot;: 19.99
+    }
+  ],
+  &quot;total&quot;: 23,
+  &quot;skip&quot;: 0,
+  &quot;limit&quot;: 23,
+  &quot;_nota&quot;: &quot;Vista resumida: se muestran 2 de 23 productos devueltos (respuesta completa en resultados-pruebas.json).&quot;
+}</pre>
+      </div>
+    </article>
+    <article class="prueba-card">
+      <header class="prueba-header">
+        <div class="prueba-meta">
+          <span class="actividad-tag">Actividad A</span>
+          <h3>Consulta de identificador inexistente (ID 999999)</h3>
+        </div>
+        <div class="prueba-badges">
+          <span class="estado-badge estado-badge--error">404 Not Found</span>
+          <span class="tiempo-badge">209 ms</span>
+        </div>
+      </header>
+      <div class="url-barra">
+        <span class="metodo-badge metodo--get">GET</span>
+        <code class="url-texto">https://dummyjson.com/products/999999</code>
+      </div>
+
+      <div class="bloque">
+        <h4>Respuesta recibida</h4>
+        <pre>{
+  &quot;message&quot;: &quot;Product with id &#39;999999&#39; not found&quot;
+}</pre>
+      </div>
+    </article>
+    <article class="prueba-card">
+      <header class="prueba-header">
+        <div class="prueba-meta">
+          <span class="actividad-tag">Actividad C</span>
+          <h3>Crear producto ficticio (simulación POST)</h3>
+        </div>
+        <div class="prueba-badges">
+          <span class="estado-badge estado-badge--ok">201 Created</span>
+          <span class="tiempo-badge">256 ms</span>
+        </div>
+      </header>
+      <div class="url-barra">
+        <span class="metodo-badge metodo--post">POST</span>
+        <code class="url-texto">https://dummyjson.com/products/add</code>
+      </div>
+      <div class="bloque">
+        <h4>Cuerpo enviado (JSON)</h4>
+        <pre>{
+  &quot;title&quot;: &quot;Teclado Mecánico Compacto&quot;,
+  &quot;price&quot;: 59.99,
+  &quot;category&quot;: &quot;electronics&quot;,
+  &quot;description&quot;: &quot;Producto ficticio para práctica de API REST&quot;
+}</pre>
+      </div>
+      <div class="bloque">
+        <h4>Respuesta recibida</h4>
+        <pre>{
+  &quot;id&quot;: 195,
+  &quot;title&quot;: &quot;Teclado Mecánico Compacto&quot;,
+  &quot;price&quot;: 59.99,
+  &quot;description&quot;: &quot;Producto ficticio para práctica de API REST&quot;,
+  &quot;category&quot;: &quot;electronics&quot;
+}</pre>
+      </div>
+    </article>
+    <article class="prueba-card">
+      <header class="prueba-header">
+        <div class="prueba-meta">
+          <span class="actividad-tag">Actividad C</span>
+          <h3>Consultar producto recién &quot;creado&quot; (ID 195)</h3>
+        </div>
+        <div class="prueba-badges">
+          <span class="estado-badge estado-badge--error">404 Not Found</span>
+          <span class="tiempo-badge">222 ms</span>
+        </div>
+      </header>
+      <div class="url-barra">
+        <span class="metodo-badge metodo--get">GET</span>
+        <code class="url-texto">https://dummyjson.com/products/195</code>
+      </div>
+
+      <div class="bloque">
+        <h4>Respuesta recibida</h4>
+        <pre>{
+  &quot;message&quot;: &quot;Product with id &#39;195&#39; not found&quot;
+}</pre>
+      </div>
+    </article>
+    <article class="prueba-card">
+      <header class="prueba-header">
+        <div class="prueba-meta">
+          <span class="actividad-tag">Actividad C</span>
+          <h3>Eliminar producto (simulación DELETE sobre ID 1)</h3>
+        </div>
+        <div class="prueba-badges">
+          <span class="estado-badge estado-badge--ok">200 OK</span>
+          <span class="tiempo-badge">210 ms</span>
+        </div>
+      </header>
+      <div class="url-barra">
+        <span class="metodo-badge metodo--delete">DELETE</span>
+        <code class="url-texto">https://dummyjson.com/products/1</code>
+      </div>
+
+      <div class="bloque">
+        <h4>Respuesta recibida</h4>
+        <pre>{
+  &quot;id&quot;: 1,
+  &quot;title&quot;: &quot;Essence Mascara Lash Princess&quot;,
+  &quot;description&quot;: &quot;The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula.&quot;,
+  &quot;category&quot;: &quot;beauty&quot;,
+  &quot;price&quot;: 9.99,
+  &quot;discountPercentage&quot;: 10.48,
+  &quot;rating&quot;: 2.56,
+  &quot;stock&quot;: 99,
+  &quot;tags&quot;: [
+    &quot;beauty&quot;,
+    &quot;mascara&quot;
+  ],
+  &quot;brand&quot;: &quot;Essence&quot;,
+  &quot;sku&quot;: &quot;BEA-ESS-ESS-001&quot;,
+  &quot;weight&quot;: 4,
+  &quot;dimensions&quot;: {
+    &quot;width&quot;: 15.14,
+    &quot;height&quot;: 13.08,
+    &quot;depth&quot;: 22.99
+  },
+  &quot;warrantyInformation&quot;: &quot;1 week warranty&quot;,
+  &quot;shippingInformation&quot;: &quot;Ships in 3-5 business days&quot;,
+  &quot;availabilityStatus&quot;: &quot;In Stock&quot;,
+  &quot;reviews&quot;: [
+    {
+      &quot;rating&quot;: 3,
+      &quot;comment&quot;: &quot;Would not recommend!&quot;,
+      &quot;date&quot;: &quot;2025-04-30T09:41:02.053Z&quot;,
+      &quot;reviewerName&quot;: &quot;Eleanor Collins&quot;,
+      &quot;reviewerEmail&quot;: &quot;eleanor.collins@x.dummyjson.com&quot;
+    },
+    {
+      &quot;rating&quot;: 4,
+      &quot;comment&quot;: &quot;Very satisfied!&quot;,
+      &quot;date&quot;: &quot;2025-04-30T09:41:02.053Z&quot;,
+      &quot;reviewerName&quot;: &quot;Lucas Gordon&quot;,
+      &quot;reviewerEmail&quot;: &quot;lucas.gordon@x.dummyjson.com&quot;
+    },
+    {
+      &quot;rating&quot;: 5,
+      &quot;comment&quot;: &quot;Highly impressed!&quot;,
+      &quot;date&quot;: &quot;2025-04-30T09:41:02.053Z&quot;,
+      &quot;reviewerName&quot;: &quot;Eleanor Collins&quot;,
+      &quot;reviewerEmail&quot;: &quot;eleanor.collins@x.dummyjson.com&quot;
+    }
+  ],
+  &quot;returnPolicy&quot;: &quot;No return policy&quot;,
+  &quot;minimumOrderQuantity&quot;: 48,
+  &quot;meta&quot;: {
+    &quot;createdAt&quot;: &quot;2025-10-09T14:47:01.588Z&quot;,
+    &quot;updatedAt&quot;: &quot;2026-05-23T11:27:41.868Z&quot;,
+    &quot;barcode&quot;: &quot;5784719087687&quot;,
+    &quot;qrCode&quot;: &quot;https://cdn.dummyjson.com/public/qr-code.png&quot;
+  },
+  &quot;images&quot;: [
+    &quot;https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp&quot;
+  ],
+  &quot;thumbnail&quot;: &quot;https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp&quot;,
+  &quot;isDeleted&quot;: true,
+  &quot;deletedOn&quot;: &quot;2026-12-23T21:41:51.714Z&quot;
+}</pre>
+      </div>
+    </article>
+    <article class="prueba-card">
+      <header class="prueba-header">
+        <div class="prueba-meta">
+          <span class="actividad-tag">Actividad C</span>
+          <h3>Consultar nuevamente el producto ID 1 tras DELETE</h3>
+        </div>
+        <div class="prueba-badges">
+          <span class="estado-badge estado-badge--ok">200 OK</span>
+          <span class="tiempo-badge">26 ms</span>
+        </div>
+      </header>
+      <div class="url-barra">
+        <span class="metodo-badge metodo--get">GET</span>
+        <code class="url-texto">https://dummyjson.com/products/1</code>
+      </div>
+
+      <div class="bloque">
+        <h4>Respuesta recibida</h4>
+        <pre>{
+  &quot;id&quot;: 1,
+  &quot;title&quot;: &quot;Essence Mascara Lash Princess&quot;,
+  &quot;description&quot;: &quot;The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula.&quot;,
+  &quot;category&quot;: &quot;beauty&quot;,
+  &quot;price&quot;: 9.99,
+  &quot;discountPercentage&quot;: 10.48,
+  &quot;rating&quot;: 2.56,
+  &quot;stock&quot;: 99,
+  &quot;tags&quot;: [
+    &quot;beauty&quot;,
+    &quot;mascara&quot;
+  ],
+  &quot;brand&quot;: &quot;Essence&quot;,
+  &quot;sku&quot;: &quot;BEA-ESS-ESS-001&quot;,
+  &quot;weight&quot;: 4,
+  &quot;dimensions&quot;: {
+    &quot;width&quot;: 15.14,
+    &quot;height&quot;: 13.08,
+    &quot;depth&quot;: 22.99
+  },
+  &quot;warrantyInformation&quot;: &quot;1 week warranty&quot;,
+  &quot;shippingInformation&quot;: &quot;Ships in 3-5 business days&quot;,
+  &quot;availabilityStatus&quot;: &quot;In Stock&quot;,
+  &quot;reviews&quot;: [
+    {
+      &quot;rating&quot;: 3,
+      &quot;comment&quot;: &quot;Would not recommend!&quot;,
+      &quot;date&quot;: &quot;2025-04-30T09:41:02.053Z&quot;,
+      &quot;reviewerName&quot;: &quot;Eleanor Collins&quot;,
+      &quot;reviewerEmail&quot;: &quot;eleanor.collins@x.dummyjson.com&quot;
+    },
+    {
+      &quot;rating&quot;: 4,
+      &quot;comment&quot;: &quot;Very satisfied!&quot;,
+      &quot;date&quot;: &quot;2025-04-30T09:41:02.053Z&quot;,
+      &quot;reviewerName&quot;: &quot;Lucas Gordon&quot;,
+      &quot;reviewerEmail&quot;: &quot;lucas.gordon@x.dummyjson.com&quot;
+    },
+    {
+      &quot;rating&quot;: 5,
+      &quot;comment&quot;: &quot;Highly impressed!&quot;,
+      &quot;date&quot;: &quot;2025-04-30T09:41:02.053Z&quot;,
+      &quot;reviewerName&quot;: &quot;Eleanor Collins&quot;,
+      &quot;reviewerEmail&quot;: &quot;eleanor.collins@x.dummyjson.com&quot;
+    }
+  ],
+  &quot;returnPolicy&quot;: &quot;No return policy&quot;,
+  &quot;minimumOrderQuantity&quot;: 48,
+  &quot;meta&quot;: {
+    &quot;createdAt&quot;: &quot;2025-10-09T14:47:01.588Z&quot;,
+    &quot;updatedAt&quot;: &quot;2026-05-23T11:27:41.868Z&quot;,
+    &quot;barcode&quot;: &quot;5784719087687&quot;,
+    &quot;qrCode&quot;: &quot;https://cdn.dummyjson.com/public/qr-code.png&quot;
+  },
+  &quot;images&quot;: [
+    &quot;https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp&quot;
+  ],
+  &quot;thumbnail&quot;: &quot;https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp&quot;
+}</pre>
+      </div>
+    </article>
+  </main>
+</body>
+
+</html>

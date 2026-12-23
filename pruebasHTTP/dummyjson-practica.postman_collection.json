@@ -1,0 +1,135 @@
+{
+  "info": {
+    "name": "UTPL - Ingeniería Web - Práctica API REST DummyJSON",
+    "description": "Colección de solicitudes HTTP correspondientes a las Actividades A y C de la práctica guiada de consumo y prueba de API REST con DummyJSON.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Actividad A - Exploración de endpoints (GET)",
+      "item": [
+        {
+          "name": "GET Colección de productos (limit=5)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products?limit=5",
+              "protocol": "https",
+              "host": ["dummyjson", "com"],
+              "path": ["products"],
+              "query": [{ "key": "limit", "value": "5" }]
+            }
+          }
+        },
+        {
+          "name": "GET Detalle de producto (ID 1)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products/1",
+              "protocol": "https",
+              "host": ["dummyjson", "com"],
+              "path": ["products", "1"]
+            }
+          }
+        },
+        {
+          "name": "GET Búsqueda de productos (q=phone)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products/search?q=phone",
+              "protocol": "https",
+              "host": ["dummyjson", "com"],
+              "path": ["products", "search"],
+              "query": [{ "key": "q", "value": "phone" }]
+            }
+          }
+        },
+        {
+          "name": "GET Producto inexistente (ID 999999)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products/999999",
+              "protocol": "https",
+              "host": ["dummyjson", "com"],
+              "path": ["products", "999999"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Actividad C - Pruebas de métodos HTTP (POST y DELETE)",
+      "item": [
+        {
+          "name": "POST Crear producto ficticio",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Teclado Mecánico Compacto\",\n  \"price\": 59.99,\n  \"category\": \"electronics\",\n  \"description\": \"Producto ficticio para práctica de API REST\"\n}"
+            },
+            "url": {
+              "raw": "https://dummyjson.com/products/add",
+              "protocol": "https",
+              "host": ["dummyjson", "com"],
+              "path": ["products", "add"]
+            }
+          }
+        },
+        {
+          "name": "GET Verificar producto creado (ID 195)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products/195",
+              "protocol": "https",
+              "host": ["dummyjson", "com"],
+              "path": ["products", "195"]
+            }
+          }
+        },
+        {
+          "name": "DELETE Eliminar producto (ID 1)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products/1",
+              "protocol": "https",
+              "host": ["dummyjson", "com"],
+              "path": ["products", "1"]
+            }
+          }
+        },
+        {
+          "name": "GET Verificar producto ID 1 tras DELETE",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://dummyjson.com/products/1",
+              "protocol": "https",
+              "host": ["dummyjson", "com"],
+              "path": ["products", "1"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
